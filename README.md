@@ -28,3 +28,10 @@ Jessica's Progress Notes:
     - Upload testbenches to Github
     - Look into making groundline move along with running dino
     - Add END screens (waiting on collision behavior before END screen can be added)
+
+MISC NOTES:
+In bitstream folder, run top.bit in Hardware Manager to program board.
+The CURRENT project in Vivado uses the following:
+- Sources: top.v, clock_divider.v, vga_controller.v, input_handler.v, game_sm.v, graphics.v
+- Sources cont. (ROMS): dino1_12_bit_rom.v, dino2_12_bit_rom.v, dino3_12_bit_rom.v, dino_duck1_12_bit_rom.v, dino_duck2_12_bit_rom.v, groundline_12_bit_rom.v, startscreen_12_bit_rom.v
+- Constraints: nexys_a7_vga.xdc
