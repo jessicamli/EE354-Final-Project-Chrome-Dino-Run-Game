@@ -6,7 +6,6 @@ module game_sm #(
     input wire clk,
     input wire rst,
     input wire game_tick,
-    input wire run_held,
     output reg [1:0] game_state,
     output reg [1:0] dino_pose
 );
@@ -52,7 +51,7 @@ module game_sm #(
             anim_count <= 16'd0;
         end 
         else if (game_tick) begin
-            if ((game_state != GAME) || !run_held) begin
+            if (game_state != GAME) begin
                 dino_pose <= STANDING;
                 anim_count <= 16'd0;
             end else begin
