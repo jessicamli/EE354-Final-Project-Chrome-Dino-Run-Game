@@ -26,4 +26,5 @@ Jessica's Progress Notes:
 
 - Jessica's Remaining tasks: 
     - Upload testbenches to Github
+    - Look into making groundline move along with running dino
     - Add END screens (waiting on collision behavior before END screen can be added)
