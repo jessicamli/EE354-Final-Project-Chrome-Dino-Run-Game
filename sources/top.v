@@ -5,7 +5,7 @@ module top (
     // Inputs
     input wire CLK100MHZ,
     input wire CPU_RESETN, // Reset back to start screen (red CPU RESET button)
-    input wire BTNC, // Start game
+    input wire BTNC, // Start game (and restart after game over)
     input wire BTNU, // Jump
     input wire BTND, // Duck
 
@@ -34,6 +34,24 @@ module top (
 
     wire start_held, jump_held, duck_held; // Debounced buttons
 
+    wire new_game; // Pulse when a game starts/restarts
+    wire collision; // Dino and an obstacle overlap at the current pixel
+
+    // Obstacles, clouds, ground
+    wire [3:0] speed;
+    wire [2:0] obs_active;
+    wire [10:0] obs0_x, obs1_x, obs2_x;
+    wire [2:0] obs0_type, obs1_type, obs2_type;
+    wire [1:0] obs0_level, obs1_level, obs2_level;
+    wire ptero_frame;
+    wire [9:0] ground_offset;
+    wire [10:0] cloud0_x, cloud1_x;
+    wire [9:0] cloud0_y, cloud1_y;
+
+    // Score
+    wire [19:0] score_bcd, hi_bcd;
+    wire [13:0] points;
+
     clock_divider u_clk_div (
         .clk(CLK100MHZ), .rst(~CPU_RESETN), .vga_clk(vga_clk), .locked(clock_locked)
     );
@@ -56,8 +74,23 @@ module top (
 
     game_sm u_sm (
         .clk(vga_clk), .rst(rst), .game_tick(game_tick),
-        .start_held(start_held), .jump_held(jump_held), .duck_held(duck_held),
-        .game_state(game_state), .dino_pose(dino_pose), .jump_height(jump_height)
+        .start_held(start_held), .jump_held(jump_held), .duck_held(duck_held), .collision(collision),
+        .game_state(game_state), .dino_pose(dino_pose), .jump_height(jump_height), .new_game(new_game)
+    );
+
+    obstacles u_obs (
+        .clk(vga_clk), .rst(rst), .game_tick(game_tick), .new_game(new_game), .game_state(game_state), .points(points),
+        .speed(speed), .obs_active(obs_active),
+        .obs0_x(obs0_x), .obs1_x(obs1_x), .obs2_x(obs2_x),
+        .obs0_type(obs0_type), .obs1_type(obs1_type), .obs2_type(obs2_type),
+        .obs0_level(obs0_level), .obs1_level(obs1_level), .obs2_level(obs2_level),
+        .ptero_frame(ptero_frame), .ground_offset(ground_offset),
+        .cloud0_x(cloud0_x), .cloud1_x(cloud1_x), .cloud0_y(cloud0_y), .cloud1_y(cloud1_y)
+    );
+
+    score u_score (
+        .clk(vga_clk), .rst(rst), .game_tick(game_tick), .new_game(new_game), .game_state(game_state),
+        .score_bcd(score_bcd), .hi_bcd(hi_bcd), .points(points)
     );
 
     vga_controller u_vga (
@@ -65,7 +98,14 @@ module top (
     );
 
     graphics u_gfx (
-        .vga_clk(vga_clk), .rst(rst), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_area(display_area), .game_state(game_state), .dino_pose(dino_pose), .jump_height(jump_height), .red(VGA_R), .green(VGA_G), .blue(VGA_B)
+        .vga_clk(vga_clk), .rst(rst), .pixel_x(pixel_x), .pixel_y(pixel_y), .display_area(display_area), .game_state(game_state), .dino_pose(dino_pose), .jump_height(jump_height),
+        .obs_active(obs_active), .obs0_x(obs0_x), .obs1_x(obs1_x), .obs2_x(obs2_x),
+        .obs0_type(obs0_type), .obs1_type(obs1_type), .obs2_type(obs2_type),
+        .obs0_level(obs0_level), .obs1_level(obs1_level), .obs2_level(obs2_level),
+        .ptero_frame(ptero_frame), .ground_offset(ground_offset),
+        .cloud0_x(cloud0_x), .cloud1_x(cloud1_x), .cloud0_y(cloud0_y), .cloud1_y(cloud1_y),
+        .score_bcd(score_bcd), .hi_bcd(hi_bcd),
+        .red(VGA_R), .green(VGA_G), .blue(VGA_B), .collision(collision)
     );
 
     // Delay sync to match sprite data

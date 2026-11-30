@@ -1,8 +1,10 @@
+// Regenerated so the column address is wide enough for a 17 pixel wide image
+// (BMPgen.py used ceil(log2(width-1)) bits, which is 1 bit short when width = 2^n + 1)
 module cactus2_rom
 	(
 		input wire clk,
 		input wire [5:0] row,
-		input wire [3:0] col,
+		input wire [4:0] col,
 		output reg [11:0] color_data
 	);
 
@@ -10,7 +12,7 @@ module cactus2_rom
 
 	//signal declaration
 	reg [5:0] row_reg;
-	reg [3:0] col_reg;
+	reg [4:0] col_reg;
 
 	always @(posedge clk)
 		begin
@@ -19,211 +21,383 @@ module cactus2_rom
 		end
 
 	always @(*) begin
-
-		if(({row_reg, col_reg}>=10'b0000000000) && ({row_reg, col_reg}<10'b0000010111)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}>=10'b0000010111) && ({row_reg, col_reg}<10'b0000011010)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0000011010) && ({row_reg, col_reg}<10'b0000100110)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0000100110)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0000100111) && ({row_reg, col_reg}<10'b0000101010)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0000101010)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0000101011) && ({row_reg, col_reg}<10'b0000110101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0000110101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0000110110) && ({row_reg, col_reg}<10'b0000111011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0000111011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0000111100) && ({row_reg, col_reg}<10'b0001000101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0001000101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001000110) && ({row_reg, col_reg}<10'b0001001011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0001001011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0001001100) && ({row_reg, col_reg}<10'b0001010010)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}>=10'b0001010010) && ({row_reg, col_reg}<10'b0001010100)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}==10'b0001010100)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0001010101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001010110) && ({row_reg, col_reg}<10'b0001011011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0001011011)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001011100) && ({row_reg, col_reg}<10'b0001011110)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0001011110)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0001011111) && ({row_reg, col_reg}<10'b0001100001)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0001100001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001100010) && ({row_reg, col_reg}<10'b0001100100)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0001100100) && ({row_reg, col_reg}<10'b0001100110)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001100110) && ({row_reg, col_reg}<10'b0001101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0001101011)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}==10'b0001101100)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0001101101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}==10'b0001101110)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0001101111)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}==10'b00011010000)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0001110000)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001110001) && ({row_reg, col_reg}<10'b0001110101)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0001110101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001110110) && ({row_reg, col_reg}<10'b0001111011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0001111011) && ({row_reg, col_reg}<10'b0001111101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0001111101) && ({row_reg, col_reg}<10'b00011110000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00011110000) && ({row_reg, col_reg}<10'b0010000001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010000001) && ({row_reg, col_reg}<10'b0010000101)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0010000101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010000110) && ({row_reg, col_reg}<10'b0010001011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0010001011) && ({row_reg, col_reg}<10'b0010001101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010001101) && ({row_reg, col_reg}<10'b00100010000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00100010000) && ({row_reg, col_reg}<10'b0010010001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010010001) && ({row_reg, col_reg}<10'b0010010101)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0010010101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010010110) && ({row_reg, col_reg}<10'b0010011011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0010011011) && ({row_reg, col_reg}<10'b0010011101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010011101) && ({row_reg, col_reg}<10'b00100110000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00100110000) && ({row_reg, col_reg}<10'b0010100001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010100001) && ({row_reg, col_reg}<10'b0010100101)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0010100101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010100110) && ({row_reg, col_reg}<10'b0010101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0010101011) && ({row_reg, col_reg}<10'b0010101101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010101101) && ({row_reg, col_reg}<10'b00101010000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00101010000) && ({row_reg, col_reg}<10'b0010110001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010110001) && ({row_reg, col_reg}<10'b0010110101)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0010110101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010110110) && ({row_reg, col_reg}<10'b0010111011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0010111011) && ({row_reg, col_reg}<10'b0010111101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0010111101) && ({row_reg, col_reg}<10'b00101110000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00101110000) && ({row_reg, col_reg}<10'b0011000001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011000001) && ({row_reg, col_reg}<10'b0011000101)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0011000101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011000110) && ({row_reg, col_reg}<10'b0011001011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0011001011) && ({row_reg, col_reg}<10'b0011001101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011001101) && ({row_reg, col_reg}<10'b00110010000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00110010000) && ({row_reg, col_reg}<10'b0011010001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011010001) && ({row_reg, col_reg}<10'b0011010101)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0011010101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011010110) && ({row_reg, col_reg}<10'b0011011011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0011011011) && ({row_reg, col_reg}<10'b0011011101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011011101) && ({row_reg, col_reg}<10'b00110110000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00110110000) && ({row_reg, col_reg}<10'b0011100001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011100001) && ({row_reg, col_reg}<10'b0011101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0011101011) && ({row_reg, col_reg}<10'b0011101101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011101101) && ({row_reg, col_reg}<10'b00111010000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}>=10'b00111010000) && ({row_reg, col_reg}<10'b0011110001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011110001) && ({row_reg, col_reg}<10'b0011111011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0011111011) && ({row_reg, col_reg}<10'b0011111101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0011111101) && ({row_reg, col_reg}<10'b00111110000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}==10'b00111110000)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}==10'b0100000000)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0100000001)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100000010) && ({row_reg, col_reg}<10'b0100001011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0100001011) && ({row_reg, col_reg}<10'b0100001101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100001101) && ({row_reg, col_reg}<10'b01000010000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}==10'b01000010000)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100010000) && ({row_reg, col_reg}<10'b0100010010)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0100010010)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100010011) && ({row_reg, col_reg}<10'b0100011011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0100011011) && ({row_reg, col_reg}<10'b0100011101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100011101) && ({row_reg, col_reg}<10'b01000110000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}==10'b01000110000)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100100000) && ({row_reg, col_reg}<10'b0100100011)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}>=10'b0100100011) && ({row_reg, col_reg}<10'b0100100110)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100100110) && ({row_reg, col_reg}<10'b0100101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0100101011) && ({row_reg, col_reg}<10'b0100101101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100101101) && ({row_reg, col_reg}<10'b01001010000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}==10'b01001010000)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100110000) && ({row_reg, col_reg}<10'b0100110101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0100110101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0100110110) && ({row_reg, col_reg}<10'b01001110000)) color_data = 12'b010101010101;
-
-		if(({row_reg, col_reg}==10'b01001110000)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0101000000) && ({row_reg, col_reg}<10'b0101000101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0101000101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0101000110) && ({row_reg, col_reg}<10'b0101001111)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0101001111)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b01010010000) && ({row_reg, col_reg}<10'b0101010101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0101010101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0101010110) && ({row_reg, col_reg}<10'b0101011110)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0101011110)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0101011111) && ({row_reg, col_reg}<10'b0101100101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0101100101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0101100110) && ({row_reg, col_reg}<10'b0101101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}>=10'b0101101011) && ({row_reg, col_reg}<10'b0101101110)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0101101110) && ({row_reg, col_reg}<10'b0101110101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0101110101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0101110110) && ({row_reg, col_reg}<10'b0101111011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0101111011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0101111100) && ({row_reg, col_reg}<10'b0110000101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0110000101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0110000110) && ({row_reg, col_reg}<10'b0110001011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0110001011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0110001100) && ({row_reg, col_reg}<10'b0110010101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0110010101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0110010110) && ({row_reg, col_reg}<10'b0110011011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0110011011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0110011100) && ({row_reg, col_reg}<10'b0110100101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0110100101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0110100110) && ({row_reg, col_reg}<10'b0110101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0110101011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0110101100) && ({row_reg, col_reg}<10'b0110110101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0110110101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0110110110) && ({row_reg, col_reg}<10'b0110111011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0110111011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0110111100) && ({row_reg, col_reg}<10'b0111000101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0111000101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0111000110) && ({row_reg, col_reg}<10'b0111001011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0111001011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0111001100) && ({row_reg, col_reg}<10'b0111010101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0111010101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0111010110) && ({row_reg, col_reg}<10'b0111011011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0111011011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0111011100) && ({row_reg, col_reg}<10'b0111100101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0111100101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0111100110) && ({row_reg, col_reg}<10'b0111101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0111101011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0111101100) && ({row_reg, col_reg}<10'b0111110101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b0111110101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b0111110110) && ({row_reg, col_reg}<10'b0111111011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b0111111011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b0111111100) && ({row_reg, col_reg}<10'b1000000101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b1000000101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b1000000110) && ({row_reg, col_reg}<10'b1000001011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b1000001011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b1000001100) && ({row_reg, col_reg}<10'b1000010101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b1000010101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b1000010110) && ({row_reg, col_reg}<10'b1000011011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b1000011011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b1000011100) && ({row_reg, col_reg}<10'b1000100101)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}==10'b1000100101)) color_data = 12'b111111111111;
-		if(({row_reg, col_reg}>=10'b1000100110) && ({row_reg, col_reg}<10'b1000101011)) color_data = 12'b010101010101;
-		if(({row_reg, col_reg}==10'b1000101011)) color_data = 12'b111111111111;
-
-		if(({row_reg, col_reg}>=10'b1000101100) && ({row_reg, col_reg}<10'b1000110110)) color_data = 12'b000000000000;
-		if(({row_reg, col_reg}>=10'b1000110110) && ({row_reg, col_reg}<10'b1000111011)) color_data = 12'b111111111111;
-
-
-		if(({row_reg, col_reg}>=10'b1000111011) && ({row_reg, col_reg}<=10'b10010010000)) color_data = 12'b000000000000;
+		case ({row_reg, col_reg})
+			11'd39: color_data = 12'hFFF;
+			11'd40: color_data = 12'hFFF;
+			11'd41: color_data = 12'hFFF;
+			11'd70: color_data = 12'hFFF;
+			11'd71: color_data = 12'h555;
+			11'd72: color_data = 12'h555;
+			11'd73: color_data = 12'h555;
+			11'd74: color_data = 12'hFFF;
+			11'd101: color_data = 12'hFFF;
+			11'd102: color_data = 12'h555;
+			11'd103: color_data = 12'h555;
+			11'd104: color_data = 12'h555;
+			11'd105: color_data = 12'h555;
+			11'd106: color_data = 12'h555;
+			11'd107: color_data = 12'hFFF;
+			11'd133: color_data = 12'hFFF;
+			11'd134: color_data = 12'h555;
+			11'd135: color_data = 12'h555;
+			11'd136: color_data = 12'h555;
+			11'd137: color_data = 12'h555;
+			11'd138: color_data = 12'h555;
+			11'd139: color_data = 12'hFFF;
+			11'd162: color_data = 12'hFFF;
+			11'd163: color_data = 12'hFFF;
+			11'd165: color_data = 12'hFFF;
+			11'd166: color_data = 12'h555;
+			11'd167: color_data = 12'h555;
+			11'd168: color_data = 12'h555;
+			11'd169: color_data = 12'h555;
+			11'd170: color_data = 12'h555;
+			11'd171: color_data = 12'hFFF;
+			11'd174: color_data = 12'hFFF;
+			11'd193: color_data = 12'hFFF;
+			11'd194: color_data = 12'h555;
+			11'd195: color_data = 12'h555;
+			11'd196: color_data = 12'hFFF;
+			11'd197: color_data = 12'hFFF;
+			11'd198: color_data = 12'h555;
+			11'd199: color_data = 12'h555;
+			11'd200: color_data = 12'h555;
+			11'd201: color_data = 12'h555;
+			11'd202: color_data = 12'h555;
+			11'd203: color_data = 12'hFFF;
+			11'd205: color_data = 12'hFFF;
+			11'd206: color_data = 12'h555;
+			11'd207: color_data = 12'hFFF;
+			11'd224: color_data = 12'hFFF;
+			11'd225: color_data = 12'h555;
+			11'd226: color_data = 12'h555;
+			11'd227: color_data = 12'h555;
+			11'd228: color_data = 12'h555;
+			11'd229: color_data = 12'hFFF;
+			11'd230: color_data = 12'h555;
+			11'd231: color_data = 12'h555;
+			11'd232: color_data = 12'h555;
+			11'd233: color_data = 12'h555;
+			11'd234: color_data = 12'h555;
+			11'd235: color_data = 12'hFFF;
+			11'd236: color_data = 12'hFFF;
+			11'd237: color_data = 12'h555;
+			11'd238: color_data = 12'h555;
+			11'd239: color_data = 12'h555;
+			11'd240: color_data = 12'hFFF;
+			11'd256: color_data = 12'hFFF;
+			11'd257: color_data = 12'h555;
+			11'd258: color_data = 12'h555;
+			11'd259: color_data = 12'h555;
+			11'd260: color_data = 12'h555;
+			11'd261: color_data = 12'hFFF;
+			11'd262: color_data = 12'h555;
+			11'd263: color_data = 12'h555;
+			11'd264: color_data = 12'h555;
+			11'd265: color_data = 12'h555;
+			11'd266: color_data = 12'h555;
+			11'd267: color_data = 12'hFFF;
+			11'd268: color_data = 12'hFFF;
+			11'd269: color_data = 12'h555;
+			11'd270: color_data = 12'h555;
+			11'd271: color_data = 12'h555;
+			11'd272: color_data = 12'hFFF;
+			11'd288: color_data = 12'hFFF;
+			11'd289: color_data = 12'h555;
+			11'd290: color_data = 12'h555;
+			11'd291: color_data = 12'h555;
+			11'd292: color_data = 12'h555;
+			11'd293: color_data = 12'hFFF;
+			11'd294: color_data = 12'h555;
+			11'd295: color_data = 12'h555;
+			11'd296: color_data = 12'h555;
+			11'd297: color_data = 12'h555;
+			11'd298: color_data = 12'h555;
+			11'd299: color_data = 12'hFFF;
+			11'd300: color_data = 12'hFFF;
+			11'd301: color_data = 12'h555;
+			11'd302: color_data = 12'h555;
+			11'd303: color_data = 12'h555;
+			11'd304: color_data = 12'hFFF;
+			11'd320: color_data = 12'hFFF;
+			11'd321: color_data = 12'h555;
+			11'd322: color_data = 12'h555;
+			11'd323: color_data = 12'h555;
+			11'd324: color_data = 12'h555;
+			11'd325: color_data = 12'hFFF;
+			11'd326: color_data = 12'h555;
+			11'd327: color_data = 12'h555;
+			11'd328: color_data = 12'h555;
+			11'd329: color_data = 12'h555;
+			11'd330: color_data = 12'h555;
+			11'd331: color_data = 12'hFFF;
+			11'd332: color_data = 12'hFFF;
+			11'd333: color_data = 12'h555;
+			11'd334: color_data = 12'h555;
+			11'd335: color_data = 12'h555;
+			11'd336: color_data = 12'hFFF;
+			11'd352: color_data = 12'hFFF;
+			11'd353: color_data = 12'h555;
+			11'd354: color_data = 12'h555;
+			11'd355: color_data = 12'h555;
+			11'd356: color_data = 12'h555;
+			11'd357: color_data = 12'hFFF;
+			11'd358: color_data = 12'h555;
+			11'd359: color_data = 12'h555;
+			11'd360: color_data = 12'h555;
+			11'd361: color_data = 12'h555;
+			11'd362: color_data = 12'h555;
+			11'd363: color_data = 12'hFFF;
+			11'd364: color_data = 12'hFFF;
+			11'd365: color_data = 12'h555;
+			11'd366: color_data = 12'h555;
+			11'd367: color_data = 12'h555;
+			11'd368: color_data = 12'hFFF;
+			11'd384: color_data = 12'hFFF;
+			11'd385: color_data = 12'h555;
+			11'd386: color_data = 12'h555;
+			11'd387: color_data = 12'h555;
+			11'd388: color_data = 12'h555;
+			11'd389: color_data = 12'hFFF;
+			11'd390: color_data = 12'h555;
+			11'd391: color_data = 12'h555;
+			11'd392: color_data = 12'h555;
+			11'd393: color_data = 12'h555;
+			11'd394: color_data = 12'h555;
+			11'd395: color_data = 12'hFFF;
+			11'd396: color_data = 12'hFFF;
+			11'd397: color_data = 12'h555;
+			11'd398: color_data = 12'h555;
+			11'd399: color_data = 12'h555;
+			11'd400: color_data = 12'hFFF;
+			11'd416: color_data = 12'hFFF;
+			11'd417: color_data = 12'h555;
+			11'd418: color_data = 12'h555;
+			11'd419: color_data = 12'h555;
+			11'd420: color_data = 12'h555;
+			11'd421: color_data = 12'hFFF;
+			11'd422: color_data = 12'h555;
+			11'd423: color_data = 12'h555;
+			11'd424: color_data = 12'h555;
+			11'd425: color_data = 12'h555;
+			11'd426: color_data = 12'h555;
+			11'd427: color_data = 12'hFFF;
+			11'd428: color_data = 12'hFFF;
+			11'd429: color_data = 12'h555;
+			11'd430: color_data = 12'h555;
+			11'd431: color_data = 12'h555;
+			11'd432: color_data = 12'hFFF;
+			11'd448: color_data = 12'hFFF;
+			11'd449: color_data = 12'h555;
+			11'd450: color_data = 12'h555;
+			11'd451: color_data = 12'h555;
+			11'd452: color_data = 12'h555;
+			11'd453: color_data = 12'h555;
+			11'd454: color_data = 12'h555;
+			11'd455: color_data = 12'h555;
+			11'd456: color_data = 12'h555;
+			11'd457: color_data = 12'h555;
+			11'd458: color_data = 12'h555;
+			11'd459: color_data = 12'hFFF;
+			11'd460: color_data = 12'hFFF;
+			11'd461: color_data = 12'h555;
+			11'd462: color_data = 12'h555;
+			11'd463: color_data = 12'h555;
+			11'd464: color_data = 12'hFFF;
+			11'd480: color_data = 12'hFFF;
+			11'd481: color_data = 12'h555;
+			11'd482: color_data = 12'h555;
+			11'd483: color_data = 12'h555;
+			11'd484: color_data = 12'h555;
+			11'd485: color_data = 12'h555;
+			11'd486: color_data = 12'h555;
+			11'd487: color_data = 12'h555;
+			11'd488: color_data = 12'h555;
+			11'd489: color_data = 12'h555;
+			11'd490: color_data = 12'h555;
+			11'd491: color_data = 12'hFFF;
+			11'd492: color_data = 12'hFFF;
+			11'd493: color_data = 12'h555;
+			11'd494: color_data = 12'h555;
+			11'd495: color_data = 12'h555;
+			11'd496: color_data = 12'hFFF;
+			11'd513: color_data = 12'hFFF;
+			11'd514: color_data = 12'h555;
+			11'd515: color_data = 12'h555;
+			11'd516: color_data = 12'h555;
+			11'd517: color_data = 12'h555;
+			11'd518: color_data = 12'h555;
+			11'd519: color_data = 12'h555;
+			11'd520: color_data = 12'h555;
+			11'd521: color_data = 12'h555;
+			11'd522: color_data = 12'h555;
+			11'd523: color_data = 12'hFFF;
+			11'd524: color_data = 12'hFFF;
+			11'd525: color_data = 12'h555;
+			11'd526: color_data = 12'h555;
+			11'd527: color_data = 12'h555;
+			11'd528: color_data = 12'hFFF;
+			11'd546: color_data = 12'hFFF;
+			11'd547: color_data = 12'h555;
+			11'd548: color_data = 12'h555;
+			11'd549: color_data = 12'h555;
+			11'd550: color_data = 12'h555;
+			11'd551: color_data = 12'h555;
+			11'd552: color_data = 12'h555;
+			11'd553: color_data = 12'h555;
+			11'd554: color_data = 12'h555;
+			11'd555: color_data = 12'hFFF;
+			11'd556: color_data = 12'hFFF;
+			11'd557: color_data = 12'h555;
+			11'd558: color_data = 12'h555;
+			11'd559: color_data = 12'h555;
+			11'd560: color_data = 12'hFFF;
+			11'd579: color_data = 12'hFFF;
+			11'd580: color_data = 12'hFFF;
+			11'd581: color_data = 12'hFFF;
+			11'd582: color_data = 12'h555;
+			11'd583: color_data = 12'h555;
+			11'd584: color_data = 12'h555;
+			11'd585: color_data = 12'h555;
+			11'd586: color_data = 12'h555;
+			11'd587: color_data = 12'hFFF;
+			11'd588: color_data = 12'hFFF;
+			11'd589: color_data = 12'h555;
+			11'd590: color_data = 12'h555;
+			11'd591: color_data = 12'h555;
+			11'd592: color_data = 12'hFFF;
+			11'd613: color_data = 12'hFFF;
+			11'd614: color_data = 12'h555;
+			11'd615: color_data = 12'h555;
+			11'd616: color_data = 12'h555;
+			11'd617: color_data = 12'h555;
+			11'd618: color_data = 12'h555;
+			11'd619: color_data = 12'h555;
+			11'd620: color_data = 12'h555;
+			11'd621: color_data = 12'h555;
+			11'd622: color_data = 12'h555;
+			11'd623: color_data = 12'h555;
+			11'd624: color_data = 12'hFFF;
+			11'd645: color_data = 12'hFFF;
+			11'd646: color_data = 12'h555;
+			11'd647: color_data = 12'h555;
+			11'd648: color_data = 12'h555;
+			11'd649: color_data = 12'h555;
+			11'd650: color_data = 12'h555;
+			11'd651: color_data = 12'h555;
+			11'd652: color_data = 12'h555;
+			11'd653: color_data = 12'h555;
+			11'd654: color_data = 12'h555;
+			11'd655: color_data = 12'hFFF;
+			11'd677: color_data = 12'hFFF;
+			11'd678: color_data = 12'h555;
+			11'd679: color_data = 12'h555;
+			11'd680: color_data = 12'h555;
+			11'd681: color_data = 12'h555;
+			11'd682: color_data = 12'h555;
+			11'd683: color_data = 12'h555;
+			11'd684: color_data = 12'h555;
+			11'd685: color_data = 12'h555;
+			11'd686: color_data = 12'hFFF;
+			11'd709: color_data = 12'hFFF;
+			11'd710: color_data = 12'h555;
+			11'd711: color_data = 12'h555;
+			11'd712: color_data = 12'h555;
+			11'd713: color_data = 12'h555;
+			11'd714: color_data = 12'h555;
+			11'd715: color_data = 12'hFFF;
+			11'd716: color_data = 12'hFFF;
+			11'd717: color_data = 12'hFFF;
+			11'd741: color_data = 12'hFFF;
+			11'd742: color_data = 12'h555;
+			11'd743: color_data = 12'h555;
+			11'd744: color_data = 12'h555;
+			11'd745: color_data = 12'h555;
+			11'd746: color_data = 12'h555;
+			11'd747: color_data = 12'hFFF;
+			11'd773: color_data = 12'hFFF;
+			11'd774: color_data = 12'h555;
+			11'd775: color_data = 12'h555;
+			11'd776: color_data = 12'h555;
+			11'd777: color_data = 12'h555;
+			11'd778: color_data = 12'h555;
+			11'd779: color_data = 12'hFFF;
+			11'd805: color_data = 12'hFFF;
+			11'd806: color_data = 12'h555;
+			11'd807: color_data = 12'h555;
+			11'd808: color_data = 12'h555;
+			11'd809: color_data = 12'h555;
+			11'd810: color_data = 12'h555;
+			11'd811: color_data = 12'hFFF;
+			11'd837: color_data = 12'hFFF;
+			11'd838: color_data = 12'h555;
+			11'd839: color_data = 12'h555;
+			11'd840: color_data = 12'h555;
+			11'd841: color_data = 12'h555;
+			11'd842: color_data = 12'h555;
+			11'd843: color_data = 12'hFFF;
+			11'd869: color_data = 12'hFFF;
+			11'd870: color_data = 12'h555;
+			11'd871: color_data = 12'h555;
+			11'd872: color_data = 12'h555;
+			11'd873: color_data = 12'h555;
+			11'd874: color_data = 12'h555;
+			11'd875: color_data = 12'hFFF;
+			11'd901: color_data = 12'hFFF;
+			11'd902: color_data = 12'h555;
+			11'd903: color_data = 12'h555;
+			11'd904: color_data = 12'h555;
+			11'd905: color_data = 12'h555;
+			11'd906: color_data = 12'h555;
+			11'd907: color_data = 12'hFFF;
+			11'd933: color_data = 12'hFFF;
+			11'd934: color_data = 12'h555;
+			11'd935: color_data = 12'h555;
+			11'd936: color_data = 12'h555;
+			11'd937: color_data = 12'h555;
+			11'd938: color_data = 12'h555;
+			11'd939: color_data = 12'hFFF;
+			11'd965: color_data = 12'hFFF;
+			11'd966: color_data = 12'h555;
+			11'd967: color_data = 12'h555;
+			11'd968: color_data = 12'h555;
+			11'd969: color_data = 12'h555;
+			11'd970: color_data = 12'h555;
+			11'd971: color_data = 12'hFFF;
+			11'd997: color_data = 12'hFFF;
+			11'd998: color_data = 12'h555;
+			11'd999: color_data = 12'h555;
+			11'd1000: color_data = 12'h555;
+			11'd1001: color_data = 12'h555;
+			11'd1002: color_data = 12'h555;
+			11'd1003: color_data = 12'hFFF;
+			11'd1029: color_data = 12'hFFF;
+			11'd1030: color_data = 12'h555;
+			11'd1031: color_data = 12'h555;
+			11'd1032: color_data = 12'h555;
+			11'd1033: color_data = 12'h555;
+			11'd1034: color_data = 12'h555;
+			11'd1035: color_data = 12'hFFF;
+			11'd1061: color_data = 12'hFFF;
+			11'd1062: color_data = 12'h555;
+			11'd1063: color_data = 12'h555;
+			11'd1064: color_data = 12'h555;
+			11'd1065: color_data = 12'h555;
+			11'd1066: color_data = 12'h555;
+			11'd1067: color_data = 12'hFFF;
+			11'd1093: color_data = 12'hFFF;
+			11'd1094: color_data = 12'h555;
+			11'd1095: color_data = 12'h555;
+			11'd1096: color_data = 12'h555;
+			11'd1097: color_data = 12'h555;
+			11'd1098: color_data = 12'h555;
+			11'd1099: color_data = 12'hFFF;
+			11'd1126: color_data = 12'hFFF;
+			11'd1127: color_data = 12'hFFF;
+			11'd1128: color_data = 12'hFFF;
+			11'd1129: color_data = 12'hFFF;
+			11'd1130: color_data = 12'hFFF;
+			default: color_data = 12'h000;
+		endcase
 	end
 endmodule

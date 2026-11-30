@@ -14,10 +14,12 @@ module game_sm #(
     input wire start_held, // Debounced BTNC
     input wire jump_held, // Debounced BTNU
     input wire duck_held, // Debounced BTND
+    input wire collision, // 1 for any pixel where the dino and an obstacle overlap (from graphics.v)
 
     output reg [1:0] game_state,
     output reg [2:0] dino_pose,
-    output reg [9:0] jump_height // How many pixels the dino's feet are above the ground
+    output reg [9:0] jump_height, // How many pixels the dino's feet are above the ground
+    output reg new_game // 1 for one clock when a game starts or restarts (clears obstacles + score)
 );
     // Shared encodings with graphics.v
     localparam [1:0] START = 2'd0, GAME = 2'd1, END = 2'd2;
@@ -47,7 +49,7 @@ module game_sm #(
     assign jump_press = jump_held & ~jump_held_prev;    // 1 for one clock when BTNU goes down
 
     // Remember a jump press until the next game_tick (game logic only runs on game_tick)
-    // The request is cleared on every tick, so a press made while in the air is thrown away
+    // Press while object in air ignored
     reg jump_request;
     always @(posedge clk) begin
         if (rst)
@@ -59,13 +61,42 @@ module game_sm #(
     end
 
     // ---------------------------------------------------
+    // Start/restart press remembered until the next game_tick (same idea as jump_request)
+    // Game only starts between frames, so a new game never begins halfway down the screen
+    reg start_request;
+    always @(posedge clk) begin
+        if (rst)
+            start_request <= 1'b0;
+        else if (start_press)
+            start_request <= 1'b1;
+        else if (game_tick)
+            start_request <= 1'b0;
+    end
+
+    // ---------------------------------------------------
+    // Collision latch (graphics.v checks every pixel, so remember any hit until the frame is done)
+    // ---------------------------------------------------
+    reg hit_latch;
+    always @(posedge clk) begin
+        if (rst)
+            hit_latch <= 1'b0;
+        else if (game_tick)
+            hit_latch <= 1'b0; // Checked on this tick, so start fresh for the next frame
+        else if (collision && (game_state == GAME))
+            hit_latch <= 1'b1;
+    end
+
+    // ---------------------------------------------------
     // Game state register (start on start screen after reset)
     // ---------------------------------------------------
     always @(posedge clk) begin
-        if (rst)
+        if (rst) begin
             game_state <= START;
-        else
+            new_game <= 1'b0;
+        end else begin
             game_state <= state_next;
+            new_game <= (game_state != GAME) && (state_next == GAME); // Pulse when entering GAME
+        end
     end
 
     // State machine structure
@@ -74,15 +105,15 @@ module game_sm #(
         case (game_state)
             START: begin
                 // Stay on start screen until BTNC is pressed
-                if (start_press) state_next = GAME;
+                if (game_tick && start_request) state_next = GAME;
             end
             GAME: begin
-                state_next = GAME;
-                // Future: if (collision) state_next = END;
+                // Dino touched an obstacle during the last frame, so the game is over
+                if (game_tick && hit_latch) state_next = END;
             end
             END: begin
-                state_next = END;
-                // Future: if (restart_pressed) state_next = GAME;
+                // Stay on end screen until BTNC is pressed, then play again
+                if (game_tick && start_request) state_next = GAME;
             end
             default: state_next = START;
         endcase
